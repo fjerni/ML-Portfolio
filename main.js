@@ -91,12 +91,14 @@ function applyHoverEffects(elementId) {
     element.querySelectorAll('.letter')
   );
 
+  // Positions are stored relative to the page (not the viewport), so scrolling
+  // never makes them stale. They're re-measured whenever the layout shifts.
   function updateLetterPositions() {
     letters.forEach((letter) => {
       const rect = letter.getBoundingClientRect();
 
-      letter.centerX = rect.left + rect.width / 2;
-      letter.centerY = rect.top + rect.height / 2;
+      letter.centerX = rect.left + rect.width / 2 + window.scrollX;
+      letter.centerY = rect.top + rect.height / 2 + window.scrollY;
     });
   }
 
@@ -109,15 +111,31 @@ function applyHoverEffects(elementId) {
     document.fonts.ready.then(updateLetterPositions);
   }
 
-  document.addEventListener('mousemove', (e) => {
+  // Images loading, fonts swapping, or any section changing size moves the hero.
+  new ResizeObserver(updateLetterPositions).observe(document.body);
+  new ResizeObserver(updateLetterPositions).observe(element);
+
+  let lastPointer = null;
+
+  function clearHighlight() {
+    letters.forEach((letter) => {
+      letter.classList.remove(
+        'hovered',
+        'adjacent-1',
+        'adjacent-2'
+      );
+    });
+  }
+
+  function updateHighlight(pageX, pageY) {
     if (!finePointer.matches) return;
 
     let closestIndex = -1;
     let closestDistance = Infinity;
 
     letters.forEach((letter, index) => {
-      const dx = e.clientX - letter.centerX;
-      const dy = e.clientY - letter.centerY;
+      const dx = pageX - letter.centerX;
+      const dy = pageY - letter.centerY;
 
       const distance = Math.sqrt(dx * dx + dy * dy);
 
@@ -127,13 +145,7 @@ function applyHoverEffects(elementId) {
       }
     });
 
-    letters.forEach((letter) => {
-      letter.classList.remove(
-        'hovered',
-        'adjacent-1',
-        'adjacent-2'
-      );
-    });
+    clearHighlight();
 
     if (closestDistance < 80 && closestIndex !== -1) {
       letters[closestIndex].classList.add('hovered');
@@ -172,6 +184,27 @@ function applyHoverEffects(elementId) {
       cursorGlow.style.transform =
         'translate(-50%, -50%) scale(1)';
     }
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    lastPointer = { x: e.clientX, y: e.clientY };
+    updateHighlight(e.pageX, e.pageY);
+  });
+
+  // Scrolling moves the letters under a still mouse; re-check without waiting for mousemove.
+  window.addEventListener('scroll', () => {
+    if (lastPointer) {
+      updateHighlight(
+        lastPointer.x + window.scrollX,
+        lastPointer.y + window.scrollY
+      );
+    }
+  }, { passive: true });
+
+  // Don't leave letters stuck glowing when the mouse leaves the window.
+  document.documentElement.addEventListener('mouseleave', () => {
+    lastPointer = null;
+    clearHighlight();
   });
 }
 
@@ -439,7 +472,7 @@ if (aboutHeadshot) {
 
 
 /* GALLERY SECTION */
-/* Load with defer. Duplicate a tile in gallery.html to add more artwork. */
+/* Scrolls one box of 4 tiles at a time; clicking a tile opens it in the lightbox. */
 (() => {
   const init = () => document.querySelectorAll('[data-ml-gallery]').forEach(section => {
     if (section.dataset.ready) return;
@@ -451,11 +484,12 @@ if (aboutHeadshot) {
     const largeImage = dialog.querySelector('img');
     const caption = dialog.querySelector('figcaption');
     let opener;
+    let savedScrollY = 0;
     const update = () => {
       previous.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
     };
-    const move = direction => track.scrollBy({ left: direction * (track.clientWidth + 20), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const move = direction => track.scrollBy({ left: direction * (track.clientWidth + (parseFloat(getComputedStyle(track).columnGap) || 0)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     track.addEventListener('scroll', update, { passive: true });
@@ -469,12 +503,14 @@ if (aboutHeadshot) {
       tile.addEventListener('focus', () => tile.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
       tile.addEventListener('click', () => {
         opener = tile;
+        savedScrollY = window.scrollY;
         const thumbnail = tile.querySelector('img');
         largeImage.src = tile.dataset.full || thumbnail.src;
         largeImage.alt = thumbnail.alt;
         caption.textContent = tile.dataset.caption || thumbnail.alt;
-        dialog.showModal();
         document.documentElement.classList.add('ml-gallery-modal-open');
+        dialog.showModal();
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
       });
     });
     dialog.querySelector('button').addEventListener('click', () => dialog.close());
@@ -484,6 +520,7 @@ if (aboutHeadshot) {
     });
     dialog.addEventListener('close', () => {
       document.documentElement.classList.remove('ml-gallery-modal-open');
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
       opener?.focus({ preventScroll: true });
     });
     new ResizeObserver(update).observe(track);

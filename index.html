@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miranda Lachniet - Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/travelers.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="contact.css">
 </head>
@@ -18,6 +22,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -43,20 +48,20 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <span class="marquee-content">
-          ✦ Design • User-Experience • Branding ✦
+          ✦ Design • User-Experience • Accessibility ✦
           &nbsp;&nbsp;&nbsp;&nbsp;
-          ✦ Design • User-Experience • Branding ✦
+          ✦ Design • User-Experience • Accessibility ✦
           &nbsp;&nbsp;&nbsp;&nbsp;
-          ✦ Design • User-Experience • Branding ✦
+          ✦ Design • User-Experience • Accessibility ✦
           &nbsp;&nbsp;&nbsp;&nbsp;
         </span>
 
         <span class="marquee-content">
-          ✦ Design • User-Experience • Branding ✦
+          ✦ Design • User-Experience • Accessibility ✦
           &nbsp;&nbsp;&nbsp;&nbsp;
-          ✦ Design • User-Experience • Branding ✦
+          ✦ Design • User-Experience • Accessibility ✦
           &nbsp;&nbsp;&nbsp;&nbsp;
-          ✦ Design • User-Experience • Branding ✦
+          ✦ Design • User-Experience • Accessibility ✦
           &nbsp;&nbsp;&nbsp;&nbsp;
         </span>
       </div>
@@ -77,7 +82,7 @@
         <div class="section-content">
           <p>
             I'm Miranda, an Experience Architecture student
-            interested in user experience, design, and branding.
+            interested in designing accessible, outcome-driven user experiences.
           </p>
           <!-- Replace this paragraph with your personal about-me text. -->
           <p class="project-summary">An empathetic, accessible perspective is integral to any competent, inclusive UX.
@@ -96,8 +101,8 @@
       </div>
     </section>
 
-    <section id="work" class="page-section">
-      <h2 class="my-work">My work</h2>
+    <section id="work" class="page-section" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="my-work">Selected works</h2>
 
       <div class="project-gallery">
         <!-- PROJECT 3: THE AI ISSUE -->
@@ -204,11 +209,97 @@
 
           
         </article>
+
+        <!-- PROJECT 4: PLACEHOLDER — replace with the next project (copy one of the cards above). -->
+        <article class="project-frame project-frame--placeholder">
+          <div class="project-preview">
+            <div class="project-preview-text">
+              <h4 class="project-title">
+                Coming Soon
+              </h4>
+
+              <p class="project-summary">
+                A new project is in the works. Check back soon to see
+                what I've been designing.
+              </p>
+
+              <span class="project-toggle" aria-disabled="true">
+                <span class="toggle-label">In progress</span>
+                <span class="toggle-icon" aria-hidden="true">✦</span>
+              </span>
+            </div>
+
+            <div class="project-cover project-cover--placeholder" aria-hidden="true">
+              <span>✦</span>
+            </div>
+          </div>
+        </article>
       </div>
+
+      <div class="work-teaser">
+        <a class="project-toggle work-button" href="work.html">
+          <span class="toggle-label">View All Projects</span>
+          <span class="toggle-icon" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- GALLERY
+         Each .ml-gallery__box holds 4 tiles. To add artwork, copy a <button class="ml-gallery__tile">,
+         set src/alt on the image, data-full (full-size file) and data-caption.
+         Start a new .ml-gallery__box after every 4 tiles. -->
+    <section id="gallery" class="page-section ml-gallery" data-ml-gallery aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading" class="section-heading">Personal Works Gallery</h2>
+
+      <div class="ml-gallery__row">
+        <button class="ml-gallery__arrow" type="button" data-gallery-prev aria-label="Previous artwork">‹</button>
+
+        <div class="ml-gallery__track" tabindex="0" role="region" aria-label="Artwork gallery, scrolls sideways">
+          <div class="ml-gallery__box">
+            <button class="ml-gallery__tile" type="button" data-full="assets/alien_lady.png" data-caption="Alien Lady — character illustration">
+              <img src="assets/alien_lady.png" alt="Alien lady character illustration" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/shocked_orange_girl.png" data-caption="Shocked Orange Girl — character illustration">
+              <img src="assets/shocked_orange_girl.png" alt="Shocked girl with orange hair, character illustration" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/Nott.jpg" data-caption="Nott — character illustration">
+              <img src="assets/Nott.jpg" alt="Nott, a goblin character casting a purple spell" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/devil_girl.png" data-caption="Devil Girl — character illustration">
+              <img src="assets/devil_girl.png" alt="Devil girl character illustration" loading="lazy">
+            </button>
+          </div>
+
+          <div class="ml-gallery__box">
+            <button class="ml-gallery__tile" type="button" data-full="assets/travelers.png" data-caption="Travelers — illustration">
+              <img src="assets/travelers.png" alt="Group of traveling characters illustration" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/ai-issue-cover.jpg" data-caption="The “AI Issue” zine — cover">
+              <img src="assets/ai-issue-cover.jpg" alt="Cover of The AI Issue zine" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/AI-Issue-2+3.jpg" data-caption="The “AI Issue” zine — interior spread">
+              <img src="assets/AI-Issue-2+3.jpg" alt="Interior spread of The AI Issue zine" loading="lazy">
+            </button>
+          </div>
+        </div>
+
+        <button class="ml-gallery__arrow" type="button" data-gallery-next aria-label="Next artwork">›</button>
+      </div>
+
+      <dialog class="ml-lightbox" aria-label="Artwork viewer">
+        <button class="ml-lightbox__close" type="button" aria-label="Close artwork viewer">×</button>
+        <figure>
+          <img class="ml-lightbox__image" src="" alt="">
+          <figcaption class="ml-lightbox__caption"></figcaption>
+        </figure>
+      </dialog>
     </section>
 
     <section id="contact" class="page-section contact-section">
       <h2 class="section-heading">Contact</h2>
+      <div class="contact-artwork">
+        <img src="assets/blond_girl.png" alt="" aria-hidden="true" loading="lazy">
+      </div>
       <div class="section-content">
         <p class="contact-intro">I'm open to work! Please feel free to reach out with comments or questions!</p>
         <form class="contact-form" name="portfolio-contact" method="POST" action="contact-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
@@ -224,7 +315,11 @@
       </div>
     </section>
     <section class="app-marquee" aria-label="My Toolkit">
+<div class="app-marquee__heading-row">
+<span aria-hidden="true"></span>
 <h2 class="app-marquee__heading">My Toolkit</h2>
+<img class="toolkit-travelers" src="assets/travelers.png" alt="" aria-hidden="true">
+</div>
 <div class="app-marquee__window"><div class="app-marquee__track">
 <div class="app-marquee__group">
 <div class="app-marquee__item" tabindex="0" role="img" aria-label="Adobe Photoshop, 10 years of experience"><svg xmlns="http://www.w3.org/2000/svg" width="160" height="112" viewBox="0 0 160 112" aria-hidden="true"><title>Adobe Photoshop</title><rect width="160" height="112" rx="24" fill="#001E36"/><text x="80" y="77" text-anchor="middle" fill="#31A8FF" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="600" letter-spacing="-3">Ps</text></svg><span class="app-marquee__experience" aria-hidden="true">10 years of experience</span></div>

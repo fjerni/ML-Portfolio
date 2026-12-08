@@ -311,6 +311,9 @@ h1 {
   scroll-margin-top: 0;
 }
 
+/* About, My work and Gallery headings share one style. */
+.about-section .section-heading,
+.ml-gallery .section-heading,
 .my-work {
   display: block;
   width: 100%;
@@ -977,12 +980,9 @@ h1 {
 .about-section .section-heading {
   grid-column: 1 / -1;
   justify-self: center;
-  width: min(100%, var(--about-bio-width));
-  text-align: left;
+  width: 100%;
   margin: 0;
-  font-size: clamp(30px, 3.5vw, 44px);
-  line-height: 1.2;
-  letter-spacing: 0.04em;
+  padding: 0;
 }
 
 .about-section .section-content {
@@ -1014,6 +1014,37 @@ h1 {
 
 .about-placeholder {
   color: #666;
+}
+
+/* Desktop: "About me" and the text under it move down so the heading's top is level
+   with the headshot's top. The headshot and illustration keep their original positions:
+   row 1 is an empty spacer the height of the old heading row. */
+@media (min-width: 769px) {
+  .about-section {
+    grid-template-rows: calc(clamp(14px, 2vw, 16px) * 1.4) auto 1fr;
+  }
+
+  .about-section .section-heading {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .about-headshot {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+
+  .about-copy {
+    grid-column: 2;
+    grid-row: 3;
+    /* Resume button still ends level with the bottom of the headshot. */
+    min-height: calc(var(--headshot-height, 0px) - clamp(14px, 2vw, 16px) * 1.4 - 20px);
+  }
+
+  .about-artwork {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+  }
 }
 
 .about-headshot {
@@ -1049,7 +1080,8 @@ h1 {
   left: -5%;
   display: block;
   width: 110%;
-  height: calc(100% + clamp(30px, 3.5vw, 44px) * 1.2 + 20px);
+  /* 100% + the About heading's line height + the row gap, so she reaches the heading's top. */
+  height: calc(100% + clamp(14px, 2vw, 16px) * 1.4 + 20px);
   object-fit: contain;
   object-position: center bottom;
 }
@@ -1381,6 +1413,128 @@ h1 {
   outline-offset: 4px;
 }
 
+/* My Work: 2 x 2 grid of cards. Each card stacks its image above the text. */
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  /* Same 55px side margins as the other sections (set on .project-gallery above). */
+}
+
+.project-gallery .project-frame {
+  margin-bottom: 0;
+  display: flex;
+}
+
+.project-gallery .project-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 24px 28px;
+}
+
+/* Image first, text below; text fills the rest so buttons line up across a row. */
+.project-gallery .project-cover,
+.project-gallery .project-live-preview {
+  order: -1;
+  /* Slightly shorter than 16:9 so each card fits on screen. */
+  aspect-ratio: 2 / 1;
+}
+
+/* Fill the 2:1 frame (trims a sliver top and bottom) instead of showing side bars. */
+.project-gallery .project-cover img {
+  object-fit: cover;
+}
+
+.project-gallery .project-preview-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: none;
+  padding: 0 6px;
+}
+
+.project-gallery .project-title {
+  font-size: clamp(24px, 2.3vw, 32px);
+  margin-bottom: 12px;
+}
+
+.project-gallery .project-summary {
+  max-width: none;
+  margin-bottom: 22px;
+}
+
+.project-gallery .project-toggle {
+  margin-top: auto;
+}
+
+/* Home page: "View All Projects" button under the Selected works grid. */
+.work-teaser {
+  display: flex;
+  justify-content: center;
+  margin: 0 55px;
+  padding: 8px 0 48px;
+}
+
+@media (max-width: 768px) {
+  .work-teaser {
+    margin: 0 20px;
+    padding: 4px 0 40px;
+  }
+}
+
+.work-teaser .work-button {
+  width: auto;
+  min-width: 240px;
+  padding: 14px 36px;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Work page layout. */
+.work-page-main {
+  padding-bottom: 40px;
+}
+
+.work-page .back-to-home {
+  margin: 24px 55px 0;
+}
+
+.work-page h1.my-work {
+  padding-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .work-page .back-to-home {
+    margin: 20px 20px 0;
+  }
+}
+
+/* Placeholder card for the next project. */
+.project-cover--placeholder {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fcecee 0%, #faf7f7 60%, #f3f0ee 100%);
+  color: #f1a6b0;
+  font-size: 56px;
+}
+
+.project-frame--placeholder .project-toggle {
+  cursor: default;
+  opacity: 0.6;
+}
+
+@media (max-width: 900px) {
+  .project-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
 @media (max-width: 480px) {
   .about-section {
     grid-template-columns: 1fr;
@@ -1397,7 +1551,36 @@ h1 {
 
 /* APP ICON MARQUEE */
 .app-marquee{--app-gap:24px;width:100%;padding:72px 0 20px;overflow:hidden}
-.app-marquee__heading{margin:0 24px 24px;text-align:center;font:inherit;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+/* Heading row: [spacer | heading | travelers]. Baseline alignment puts the
+   image's bottom edge on the "My Toolkit" text baseline. */
+.app-marquee{overflow:visible}
+.app-marquee__heading-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;margin:0 24px 24px}
+.toolkit-travelers{
+  --travelers-h:clamp(85.5px,38vw,209px);
+  /* Horizontal nudge: bigger = further left, negative = further right. */
+  --travelers-x:90px;
+  justify-self:end;
+  margin-right:var(--travelers-x);
+  display:block;
+  height:var(--travelers-h);
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+  object-position:right bottom;
+  /* Rise upward without making the heading row taller. */
+  margin-top:calc(var(--travelers-h) * -1);
+  /* Vertical nudge: positive = down, negative = up (5% puts the ground line on the text baseline). */
+  transform:translateY(3%);
+  pointer-events:none;
+}
+/* Phones: smaller and no left offset so they stay clear of the heading text. */
+@media (max-width:768px){
+  .toolkit-travelers{
+    --travelers-h:clamp(66.5px,20.9vw,133px);
+    --travelers-x:0px;
+  }
+}
+.app-marquee__heading{margin:0;text-align:center;font:inherit;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
 .app-marquee__window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .app-marquee__track{display:flex;width:max-content;animation:app-scroll 64s linear infinite}
 .app-marquee__group{display:flex;flex:none;align-items:center;gap:var(--app-gap);padding-right:var(--app-gap)}
@@ -1415,27 +1598,200 @@ h1 {
 @media(prefers-reduced-motion:reduce){.app-marquee__item,.app-marquee__experience{transition:none}.app-marquee__group>:nth-child(n+11){display:none}}
 
 
-/* GALLERY SECTION */
-.ml-gallery { margin: 0; padding: 12px 16px 24px; border-top: 1px solid #ccc; color: #110f0f; }
-.ml-gallery *, .ml-lightbox * { box-sizing: border-box; }
-.ml-gallery__heading { margin: 0 0 20px; text-align: center; font-family: 'Amoria', Georgia, serif; font-weight: 400; font-size: clamp(24px, 2.5vw, 32px); line-height: 1.2; letter-spacing: .04em; }
-.ml-gallery__row { width: 100%; margin: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 16px; align-items: center; }
-.ml-gallery__track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 0 14px; }
-.ml-gallery__track::-webkit-scrollbar { display: none; }
-.ml-gallery__tile { aspect-ratio: 1 / 1; align-self: flex-start; flex: 0 0 calc((100% - 60px) / 4); min-width: 0; padding: 0; overflow: hidden; border: 1px solid #dedede; border-radius: 16px; background: #faf7f7; scroll-snap-align: start; cursor: pointer; transition: border-color .25s, box-shadow .25s, transform .25s; }
-.ml-gallery__tile:hover { transform: translateY(-4px); border-color: #f1a6b0; box-shadow: 0 10px 25px #110f0f0c; }
-.ml-gallery__tile img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
-.ml-gallery__arrow, .ml-lightbox__close { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #dedede; border-radius: 50%; background: white; color: #110f0f; font: 24px/1 Arial, sans-serif; cursor: pointer; }
-.ml-gallery__arrow:hover:not(:disabled), .ml-lightbox__close:hover { background: #fcecee; border-color: #f1a6b0; }
-.ml-gallery__arrow:disabled { opacity: .3; cursor: default; }
-.ml-gallery button:focus-visible, .ml-gallery__track:focus-visible, .ml-lightbox button:focus-visible { outline: 2px solid #ff6b6b; outline-offset: 3px; }
-.ml-lightbox { width: min(1100px, 94vw); max-width: 94vw; max-height: 94dvh; padding: 54px 24px 20px; border: 1px solid #dedede; border-radius: 16px; background: #fff; color: #110f0f; overflow: auto; }
-.ml-lightbox::backdrop { background: rgb(17 15 15 / 85%); }
-.ml-lightbox__close { position: absolute; right: 10px; top: 8px; }
-.ml-lightbox figure { margin: 0; }
-.ml-lightbox__image { display: block; width: 100%; height: min(70dvh, 760px); object-fit: contain; }
-.ml-lightbox__caption { max-width: 680px; margin: 14px auto 0; text-align: center; font: 13px/1.65 Arial, sans-serif; letter-spacing: normal; }
-html.ml-gallery-modal-open { overflow: hidden; }
-@media (max-width: 900px) { .ml-gallery { padding-inline: 12px; } .ml-gallery__tile { flex-basis: calc((100% - 20px) / 2); } }
-@media (max-width: 540px) { .ml-gallery { padding-inline: 8px; } .ml-gallery__row { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; } .ml-gallery__arrow { width: 36px; height: 36px; } .ml-gallery__tile { flex-basis: 100%; } .ml-lightbox { padding: 56px 12px 20px; } }
-@media (prefers-reduced-motion: reduce) { .ml-gallery__tile { transition: none; } }
+/* ========================================
+   GALLERY
+======================================== */
+
+.ml-gallery {
+  padding: 36px 24px 48px;
+  border-top: 1px solid #ccc;
+}
+
+.ml-gallery .section-heading {
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.ml-gallery__row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Horizontal scroller: one "box" of 4 squares per view, swipeable. */
+.ml-gallery__track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 8px 2px 14px;
+}
+
+.ml-gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.ml-gallery__box {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.ml-gallery__tile {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid #dedede;
+  border-radius: 16px;
+  background: #faf7f7;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ml-gallery__tile:hover {
+  transform: translateY(-4px);
+  border-color: #f1a6b0;
+  box-shadow: 0 10px 25px rgb(17 15 15 / 5%);
+}
+
+.ml-gallery__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ml-gallery__arrow,
+.ml-lightbox__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 1px solid #dedede;
+  border-radius: 50%;
+  background: #fff;
+  color: #110f0f;
+  font: 28px/1 Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ml-gallery__arrow:hover:not(:disabled),
+.ml-lightbox__close:hover {
+  background: #fcecee;
+  border-color: #f1a6b0;
+}
+
+.ml-gallery__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.ml-gallery button:focus-visible,
+.ml-gallery__track:focus-visible {
+  outline: 2px solid #ff6b6b;
+  outline-offset: 3px;
+}
+
+/* Lightbox: image at its natural size, scaled down only to fit the screen. */
+.ml-lightbox {
+  width: fit-content;
+  max-width: 94vw;
+  max-height: 94dvh;
+  padding: 60px 24px 20px;
+  border: 1px solid #dedede;
+  border-radius: 16px;
+  background: #fff;
+  color: #110f0f;
+  overflow: auto;
+}
+
+.ml-lightbox::backdrop {
+  background: rgb(17 15 15 / 85%);
+}
+
+.ml-lightbox__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+}
+
+.ml-lightbox figure {
+  margin: 0;
+}
+
+.ml-lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(94vw - 50px);
+  max-height: calc(94dvh - 150px);
+  margin: 0 auto;
+}
+
+.ml-lightbox__caption {
+  max-width: 680px;
+  margin: 14px auto 0;
+  text-align: center;
+  font-family: 'lemon_milk', sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+}
+
+html.ml-gallery-modal-open body {
+  overflow: hidden;
+}
+
+/* Mobile: no arrows, swipe instead; each box becomes a 2x2 grid. */
+@media (max-width: 768px) {
+  .ml-gallery {
+    padding: 28px 12px 40px;
+  }
+
+  .ml-gallery__row {
+    display: block;
+  }
+
+  .ml-gallery__arrow {
+    display: none;
+  }
+
+  .ml-gallery__box {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ml-gallery__track {
+    gap: 10px;
+  }
+
+  .ml-lightbox {
+    padding: 56px 12px 16px;
+  }
+
+  .ml-lightbox__image {
+    max-width: calc(94vw - 26px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-gallery__tile {
+    transition: none;
+  }
+
+  .ml-gallery__tile:hover {
+    transform: none;
+  }
+}
