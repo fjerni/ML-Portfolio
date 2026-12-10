@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tiff.css">
 </head>
-<body class="project-page">
+<body class="project-page tiff-case-study">
   <div class="cursor" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
   <nav class="horizontal-menu" aria-label="Main navigation">
@@ -24,99 +25,47 @@
   <main class="project-page-main">
     <a class="project-external-link back-to-work" href="work.html">← Back to all work</a>
     <article class="project-frame">
-      <div class="project-preview">
-            <div class="project-preview-text">
-              <h1 class="project-title">
-                Lansing Connect
-              </h1>
-
-              <p class="project-summary">
-                As Experience Architects, our concern is with
-                the <em>experiences</em> of <em>people.</em>
-                One issue facing internet users today is homelessness.
-                Lansing Connect seeks to compile resources for the
-                homeless population in Lansing, Michigan into one
-                easy to navigate space.
-              </p>
-
-              
-            </div>
-
-            <div class="project-cover">
-              <img
-                src="Lansing Connect Splash.png"
-                alt="Lansing Connect website splash screen"
-                loading="lazy">
-            </div>
+      <header class="project-preview">
+        <div class="project-preview-text">
+          <h1 class="project-title">Lansing Connect</h1>
+          <p class="tiff-intro">As Experience Architects, our concern is with the <em>experiences</em> of <em>people.</em> One issue facing internet users today is homelessness. Lansing Connect seeks to compile resources for the homeless population in Lansing, Michigan into one easy to navigate space.</p>
+        </div>
+        <div class="tiff-preview-group">
+          <div class="lc-cover"><img src="Lansing Connect Splash.png" alt="Lansing Connect website splash screen" loading="lazy"></div>
+        </div>
+      </header>
+      <dl class="tiff-facts">
+        <div><dt>The challenge</dt><dd></dd></div>
+        <div><dt>My role</dt><dd></dd></div>
+        <div><dt>The Approach</dt><dd></dd></div>
+        <div><dt>Outcome and Reflection</dt><dd></dd></div>
+      </dl>
+      <div class="tiff-story" id="lc-story">
+        <section class="tiff-card tiff-wide" aria-label="Challenge">
+          <div><p class="tiff-eyebrow">Challenge</p></div>
+          <div class="tiff-copy tiff-opening-copy">
+            <div><h3>The starting point</h3><p>Describe the challenges people experiencing homelessness face when trying to find resources and services online.</p></div>
+            <div><h3>The design challenge</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
           </div>
-      <div
-            class="project-details project-page-details"
-            id="project-details-2">
-
-            <div class="project-details-inner">
-              <div class="detail-heading">
-                <h5>Behind the design</h5>
-              </div>
-
-              <div class="detail-grid">
-                <div class="detail-text">
-                  <h6>The challenge</h6>
-                  <p>
-                    Describe the challenges people experiencing
-                    homelessness face when trying to find
-                    resources and services online.
-                  </p>
-                </div>
-
-                <div class="detail-text">
-                  <h6>My approach</h6>
-                  <p>
-                    Explain how you researched the needs of
-                    your users and designed an accessible,
-                    easy-to-navigate resource website.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="image-placeholder detail-image"
-                role="img"
-                aria-label="Lansing Connect process image placeholder">
-                <span>LANSING CONNECT PROCESS IMAGE</span>
-                <small>Replace with your image</small>
-              </div>
-
-              <div class="detail-grid">
-                <div class="detail-text">
-                  <h6>The outcome</h6>
-                  <p>
-                    Describe your final prototype or website,
-                    its key features, and the design decisions
-                    that support your intended users.
-                  </p>
-                </div>
-
-                <div class="detail-text">
-                  <h6>Reflection</h6>
-                  <p>
-                    Discuss what you learned about experience
-                    architecture, accessibility, and designing
-                    for community needs.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                class="image-placeholder detail-image"
-                role="img"
-                aria-label="Lansing Connect final design placeholder">
-                <span>LANSING CONNECT FINAL DESIGN</span>
-                <small>Replace with your image</small>
-              </div>
-            </div>
-          </div>
+        </section>
+        <div class="tiff-story-row">
+          <section class="tiff-card" aria-label="Research and writing">
+            <p class="tiff-eyebrow">Research &amp; writing</p>
+            <div class="tiff-copy"><p>Explain how you researched the needs of your users and designed an accessible, easy-to-navigate resource website.</p></div>
+          </section>
+          <div class="image-placeholder lc-placeholder" role="img" aria-label="Lansing Connect process image placeholder"><span>LANSING CONNECT PROCESS IMAGE</span><small>Replace with your image</small></div>
+        </div>
+        <section class="tiff-card tiff-wide tiff-outcome" aria-label="Visual direction">
+          <div><p class="tiff-eyebrow">Visual direction</p></div>
+          <div class="tiff-copy"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+        </section>
+        <section class="tiff-card tiff-wide tiff-reflection" aria-label="Outcomes">
+          <div><p class="tiff-eyebrow">Outcomes</p></div>
+          <div class="tiff-copy"><p>Describe your final prototype or website, its key features, and the design decisions that support your intended users.</p><p>Discuss what you learned about experience architecture, accessibility, and designing for community needs.</p></div>
+        </section>
+      </div>
     </article>
-    <a class="project-external-link back-to-work" href="work.html">← Back to all work</a>
+    <a class="project-external-link back-to-work tiff-bottom-back" href="work.html">← Back to all work</a>
   </main>
   <script src="main.js" defer></script>
 </body>

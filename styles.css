@@ -1795,3 +1795,61 @@ html.ml-gallery-modal-open body {
     transform: none;
   }
 }
+
+/* Drawsome card: the recording first, then the bingo sheet, side by side. */
+.drawsome-cover { display:flex; gap:12px; align-items:center; justify-content:center; padding:12px; box-sizing:border-box; }
+.drawsome-cover video, .drawsome-cover img { flex:0 1 auto; width:auto; min-width:0; height:100%; max-width:50%; object-fit:contain; border-radius:8px; }
+
+/* Toolkit band below the works: original spacing, travelers standing on the icons. */
+.toolkit-band.app-marquee { padding:28px 0; overflow:visible; }
+
+/* Footer: copyright and how the site was made. */
+.site-footer { margin:0 55px; padding:28px 0 36px; border-top:1px solid #ccc; text-align:center; }
+.site-footer p { margin:0; }
+.site-footer__name { font-family:'lemon_milk',sans-serif; font-size:13px; letter-spacing:.16em; color:#110F0F; }
+.site-footer__made { margin-top:8px !important; font:13px/1.6 'Poppins',Arial,sans-serif; color:#655c58; }
+@media (max-width:768px) { .site-footer { margin:0 20px; padding:24px 0 28px; } }
+
+/* Travelers back below Contact, in their original spot: same section spacing and the
+   same row the "My Toolkit" heading used, with the icon strip's height kept below them. */
+.toolkit-travelers-spot.app-marquee { padding:72px 0 20px; }
+.toolkit-travelers-spot .app-marquee__heading-row { margin-bottom:calc(24px + 63px); }
+/* No leftover gap between the travelers and the footer line. */
+.toolkit-travelers-spot.app-marquee { padding-bottom:16px; }
+.toolkit-travelers-spot .app-marquee__heading-row { margin-bottom:0; }
+.toolkit-travelers-spot .app-marquee__heading { line-height:0; }
+.toolkit-travelers-spot .toolkit-travelers { transform:translateY(calc(3% + 5px)); } /* nudged 5px down */
+
+/* Lightbox arrows: pinned to the left and right edges of the screen. */
+.ml-lightbox { max-width:calc(100vw - 160px); }
+.ml-lightbox__image { max-width:calc(100vw - 210px); }
+.ml-lightbox__nav { position:fixed; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:44px; height:44px; padding:0 0 4px; border:1px solid #dedede; border-radius:50%; background:#fff; color:#110f0f; font:28px/1 Arial, sans-serif; cursor:pointer; z-index:1; transition:background .2s ease, border-color .2s ease; }
+.ml-lightbox__nav[hidden] { display:none; }
+.ml-lightbox__nav--prev { left:24px; }
+.ml-lightbox__nav--next { right:24px; }
+.ml-lightbox__nav:hover { background:#fff; border-color:#dedede; }
+.ml-lightbox__nav:focus-visible { outline:2px solid #ff6b6b; outline-offset:3px; }
+@media (max-width:768px) {
+  .ml-lightbox { max-width:calc(100vw - 100px); }
+  .ml-lightbox__image { max-width:calc(100vw - 126px); }
+  .ml-lightbox__nav { width:36px; height:36px; font-size:24px; }
+  .ml-lightbox__nav--prev { left:8px; }
+  .ml-lightbox__nav--next { right:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .ml-lightbox__nav { transition:none; } }
+
+/* Work cards: lift and a soft coral glow on hover, matching the buttons and gallery tiles. */
+.project-gallery .project-frame {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.project-gallery .project-frame:hover {
+  transform: translateY(-6px);
+  border-color: #f1a6b0;
+  box-shadow:
+    0 14px 34px rgba(17, 15, 15, 0.08),
+    0 0 22px rgba(255, 107, 107, 0.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery .project-frame { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+  .project-gallery .project-frame:hover { transform: none; }
+}

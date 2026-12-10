@@ -499,29 +499,63 @@ if (aboutHeadshot) {
         move(event.key === 'ArrowRight' ? 1 : -1);
       }
     });
-    section.querySelectorAll('.ml-gallery__tile').forEach(tile => {
+    const tiles = [...section.querySelectorAll('.ml-gallery__tile')];
+    let current = 0;
+    const lightboxPrev = dialog.querySelector('[data-lightbox-prev]');
+    const lightboxNext = dialog.querySelector('[data-lightbox-next]');
+    // Shows tile i in the lightbox. No wrapping: the first image has no left arrow, the last no right arrow.
+    const show = i => {
+      if (i < 0 || i >= tiles.length) return;
+      current = i;
+      lightboxPrev.hidden = current === 0;
+      lightboxNext.hidden = current === tiles.length - 1;
+      const tile = tiles[current];
+      const thumbnail = tile.querySelector('img');
+      largeImage.src = tile.dataset.full || thumbnail.src;
+      largeImage.alt = thumbnail.alt;
+      caption.textContent = tile.dataset.caption || thumbnail.alt;
+    };
+    lightboxPrev.addEventListener('click', () => show(current - 1));
+    lightboxNext.addEventListener('click', () => show(current + 1));
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    // Swipe left/right on touch screens.
+    let touchX = null;
+    dialog.addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, { passive: true });
+    dialog.addEventListener('touchend', event => {
+      if (touchX === null) return;
+      const dx = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+    tiles.forEach((tile, index) => {
       tile.addEventListener('focus', () => tile.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
       tile.addEventListener('click', () => {
         opener = tile;
         savedScrollY = window.scrollY;
-        const thumbnail = tile.querySelector('img');
-        largeImage.src = tile.dataset.full || thumbnail.src;
-        largeImage.alt = thumbnail.alt;
-        caption.textContent = tile.dataset.caption || thumbnail.alt;
+        show(index);
         document.documentElement.classList.add('ml-gallery-modal-open');
+        // The open dialog sits in the browser's top layer, above everything else,
+        // so the custom cursor has to move inside it to stay visible.
+        dialog.append(...document.querySelectorAll('.cursor, .cursor-glow'));
         dialog.showModal();
         window.scrollTo({ top: savedScrollY, behavior: 'instant' });
       });
     });
-    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.querySelector('.ml-lightbox__close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       const rect = dialog.getBoundingClientRect();
       if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
     });
     dialog.addEventListener('close', () => {
       document.documentElement.classList.remove('ml-gallery-modal-open');
+      document.body.prepend(...dialog.querySelectorAll('.cursor, .cursor-glow'));
       window.scrollTo({ top: savedScrollY, behavior: 'instant' });
-      opener?.focus({ preventScroll: true });
+      tiles[current]?.focus({ preventScroll: true });
     });
     new ResizeObserver(update).observe(track);
     update();

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawsome- The Drawing Bingo Game — Miranda Lachniet</title>
+  <link rel="icon" type="image/png" href="assets/travelers.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tiff.css">
+</head>
+<body class="project-page tiff-case-study">
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <nav class="horizontal-menu" aria-label="Main navigation">
+    <a class="logo" href="index.html">Miranda Lachniet</a>
+    <ul>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <main class="project-page-main">
+    <a class="project-external-link back-to-work" href="work.html">← Back to all work</a>
+    <article class="project-frame">
+      <header class="project-preview">
+        <div class="project-preview-text">
+          <h1 class="project-title"><img class="drawsome-wordmark" src="assets/Drawsome.png" alt="Drawsome">- The Drawing Bingo Game</h1>
+          <p class="tiff-intro">A drawing game that encourages practice. Similar to “Drawtober,” the structure encourages regular practice as well as tracking progress and looking back on past pieces. At the end, users can view completed boards as well as their own personal gallery with all uploaded submissions.</p>
+        </div>
+        <div class="tiff-preview-group drawsome-video">
+          <div class="drawsome-player">
+            <video loop playsinline preload="metadata" aria-label="Screen recording of Drawsome">
+              <source src="assets/MirandaLachniet_Bingo_Recording.mov#t=0.1" type="video/mp4">
+            </video>
+            <button class="drawsome-play" type="button" aria-label="Play the Drawsome screen recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+        </div>
+      </header>
+      <dl class="tiff-facts">
+        <div><dt>The challenge</dt><dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</dd></div>
+        <div><dt>My role</dt><dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</dd></div>
+        <div><dt>The Approach</dt><dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</dd></div>
+        <div><dt>Outcome and Reflection</dt><dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</dd></div>
+      </dl>
+      <div class="tiff-story" id="drawsome-story">
+        <section class="tiff-card tiff-wide" aria-label="Challenge">
+          <div><p class="tiff-eyebrow">Challenge</p></div>
+          <div class="tiff-copy tiff-opening-copy">
+            <div><h3>The starting point</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
+            <div><h3>The design challenge</h3><p>User is an artist who wants to practice and improve their art (consistently.) They need fun art prompts and a structured way to practice while documenting their progress. They want to stay motivated, build better art habits, and see how their skills improve over time.</p></div>
+          </div>
+          <figure class="drawsome-lofi"><a href="assets/lofidrawsome.png" target="_blank" rel="noopener noreferrer"><img src="assets/lofidrawsome.png" alt="Lo-fi Drawsome wireframes showing the user flow from sign-in to submitting a drawing" loading="lazy"></a></figure>
+        </section>
+        <div class="tiff-story-row">
+          <section class="tiff-card" aria-label="Research and writing">
+            <p class="tiff-eyebrow">Research &amp; writing</p>
+            <div class="tiff-copy"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+          </section>
+          <figure class="drawsome-poster"><a href="assets/MirandaLachniet_Bingo_Sheet.png" target="_blank" rel="noopener noreferrer"><img src="assets/MirandaLachniet_Bingo_Sheet.png" alt="Drawsome project poster with concept, user needs statement, wireframes, typography and color palette" loading="lazy"></a></figure>
+        </div>
+        <section class="tiff-card tiff-wide tiff-outcome" aria-label="Visual direction">
+          <div><p class="tiff-eyebrow">Visual direction</p></div>
+          <div class="tiff-copy"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+        </section>
+        <section class="tiff-card tiff-wide tiff-reflection" aria-label="Outcomes">
+          <div><p class="tiff-eyebrow">Outcomes</p></div>
+          <div class="tiff-copy"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+        </section>
+      </div>
+    </article>
+    <a class="project-external-link back-to-work tiff-bottom-back" href="work.html">← Back to all work</a>
+  </main>
+  <script src="main.js" defer></script>
+  <script>
+    // Custom play button: click the button or the video to play and pause.
+    document.querySelectorAll('.drawsome-player').forEach(function (player) {
+      var video = player.querySelector('video');
+      var button = player.querySelector('.drawsome-play');
+      function toggle() { if (video.paused) { video.play(); } else { video.pause(); } }
+      button.addEventListener('click', toggle);
+      video.addEventListener('click', toggle);
+      video.addEventListener('play', function () { player.classList.add('is-playing'); button.setAttribute('aria-label', 'Pause the Drawsome screen recording'); });
+      video.addEventListener('pause', function () { player.classList.remove('is-playing'); button.setAttribute('aria-label', 'Play the Drawsome screen recording'); });
+    });
+  </script>
+</body>
+</html>

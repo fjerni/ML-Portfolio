@@ -81,3 +81,77 @@
  .tiff-case-study .tiff-story > :not(:last-child)::after { left:calc(var(--tiff-rail) * -1 + 6px); }
  .tiff-case-study .tiff-story > :last-child::before { left:calc(var(--tiff-rail) * -1 - 6px); }
 }
+/* Facts row now holds four items, matching the AI Issue page. */
+.tiff-case-study .tiff-facts { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:1000px) and (min-width:761px) { .tiff-case-study .tiff-facts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:760px) { .tiff-case-study .tiff-facts { grid-template-columns:minmax(0,1fr); } }
+/* Lansing Connect reuses this case-study layout. */
+.tiff-case-study .lc-cover { border-radius:12px; overflow:hidden; background:#f0e9e5; }
+.tiff-case-study .lc-cover img { display:block; width:100%; height:auto; }
+.tiff-case-study .lc-placeholder { min-height:220px; height:auto; margin:0; border-radius:12px; }
+/* Drawsome: recording first, then the bingo sheet. */
+.tiff-case-study .drawsome-media { display:flex; gap:20px; align-items:flex-start; }
+.tiff-case-study .drawsome-media video, .tiff-case-study .drawsome-media img { display:block; min-width:0; width:auto; max-width:50%; height:auto; max-height:560px; border-radius:12px; }
+/* Drawsome: video as the header visual; poster sits beside the Challenge card. */
+.tiff-case-study .drawsome-video { display:flex; justify-content:center; padding:clamp(16px,2vw,24px); background:#f0e9e5; border-radius:12px; box-sizing:border-box; }
+.tiff-case-study .drawsome-video video { display:block; width:auto; max-width:100%; height:auto; max-height:520px; border-radius:12px; }
+.tiff-case-study .drawsome-poster { margin:0; min-width:0; padding:clamp(16px,2vw,24px); background:#fff; border:1px solid var(--tiff-line); border-radius:12px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; }
+.tiff-case-study .drawsome-poster img { display:block; width:100%; height:auto; max-height:520px; object-fit:contain; }
+.tiff-case-study #drawsome-story .tiff-story-row { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+@media (max-width:760px) { .tiff-case-study #drawsome-story .tiff-story-row { grid-template-columns:minmax(0,1fr); } }
+/* Poster as a full-width figure on the rail: the line runs through it, no marker. */
+.tiff-case-study .drawsome-poster img { max-height:900px; width:auto; max-width:100%; }
+.tiff-case-study .tiff-story > .drawsome-poster::before { display:none; }
+/* Solid rail color so segments join cleanly with no overlap or gap. */
+.tiff-case-study .tiff-story > :not(:last-child)::after { background:#dcbfbb; height:calc(100% + var(--tiff-gap) + 6px); }
+/* Drawsome play button: centered over the recording until playback starts. */
+.tiff-case-study .drawsome-player { position:relative; display:inline-block; max-width:100%; line-height:0; }
+.tiff-case-study .drawsome-play { position:absolute; inset:0; margin:auto; width:76px; height:76px; display:grid; place-items:center; padding:0; border:1px solid var(--tiff-ink); border-radius:50%; background:rgba(255,253,251,.92); color:var(--tiff-ink); cursor:pointer; box-shadow:0 0 0 8px rgba(255,253,251,.45), 0 8px 24px rgba(33,29,28,.18); transition:background .2s, color .2s, transform .2s; }
+.tiff-case-study .drawsome-play svg { width:30px; height:30px; margin-left:4px; fill:currentColor; }
+.tiff-case-study .drawsome-play:hover { background:var(--tiff-ink); color:#fffdfb; transform:scale(1.06); }
+.tiff-case-study .drawsome-play:focus-visible { outline:3px solid var(--tiff-accent); outline-offset:5px; }
+.tiff-case-study .drawsome-player.is-playing .drawsome-play { display:none; }
+@media (prefers-reduced-motion:reduce) { .tiff-case-study .drawsome-play { transition:none; } .tiff-case-study .drawsome-play:hover { transform:none; } }
+/* Drawsome video, cropped to the phone with no background, and a cleaner play button. */
+.tiff-case-study .drawsome-video { padding:0; background:none; border-radius:0; }
+.tiff-case-study .drawsome-player { --h:min(460px,120vw); position:relative; display:block; width:calc(var(--h) * .4553); height:calc(var(--h) * .947); overflow:hidden; border-radius:16% / 7.7%; line-height:0; }
+.tiff-case-study .drawsome-player video { display:block; width:calc(var(--h) * .5532); height:var(--h); max-width:none; max-height:none; margin:calc(var(--h) * -.029) 0 0 calc(var(--h) * -.0459); border-radius:0; cursor:pointer; }
+.tiff-case-study .drawsome-play { width:64px; height:64px; border:0; background:rgba(33,29,28,.7); color:#fffdfb; box-shadow:none; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:background .2s, transform .2s, opacity .2s; }
+.tiff-case-study .drawsome-play svg { width:24px; height:24px; margin-left:3px; }
+.tiff-case-study .drawsome-play:hover { background:var(--tiff-accent); color:#fffdfb; transform:scale(1.08); }
+.tiff-case-study .drawsome-player.is-playing .drawsome-play { display:grid; opacity:0; pointer-events:none; }
+/* Poster beside Outcomes, at a modest size. */
+.tiff-case-study .tiff-story > .tiff-story-row:has(.drawsome-poster)::before { display:block; }
+.tiff-case-study .drawsome-poster img { max-height:440px; }
+.tiff-case-study #drawsome-story .tiff-story-row .tiff-reflection { background:#eae0dc; border-color:#d6c6bf; }
+/* Readable poster: no frame, wider column, full natural height. */
+.tiff-case-study #drawsome-story .tiff-story-row { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); align-items:start; }
+.tiff-case-study .drawsome-poster { padding:0; border:0; border-radius:0; background:none; display:block; }
+.tiff-case-study .drawsome-poster img { width:100%; max-width:100%; height:auto; max-height:none; }
+@media (max-width:760px) { .tiff-case-study #drawsome-story .tiff-story-row { grid-template-columns:minmax(0,1fr); } }
+/* Poster sits in a box like the others: same edges, top and bottom aligned with Outcomes. */
+.tiff-case-study #drawsome-story .tiff-story-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; }
+.tiff-case-study .drawsome-poster { display:flex; align-items:center; justify-content:center; padding:16px; background:#ede5df; border:1px solid var(--tiff-line); border-radius:12px; }
+.tiff-case-study .drawsome-poster a { display:block; width:100%; }
+.tiff-case-study .drawsome-poster img { width:100%; height:auto; border-radius:6px; mix-blend-mode:normal; }
+@media (max-width:760px) { .tiff-case-study #drawsome-story .tiff-story-row { grid-template-columns:minmax(0,1fr); } .tiff-case-study .drawsome-poster { padding:12px; } }
+/* Shared section set across all works (matches the AI Issue page). */
+.tiff-case-study .tiff-opening-copy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,48px); max-width:none; }
+.tiff-case-study .tiff-opening-copy h3 { font:700 15px/1.5 'Poppins',Arial,sans-serif; margin:0 0 10px; }
+.tiff-case-study .tiff-wide .tiff-opening-copy { max-width:none; }
+.tiff-case-study .tiff-story-row .tiff-card { background:#f3ede9; }
+.tiff-case-study .tiff-story > .tiff-outcome { background:#efe7e2; }
+@media (max-width:760px) {
+ .tiff-case-study .tiff-opening-copy { grid-template-columns:minmax(0,1fr); gap:0; }
+ .tiff-case-study .tiff-opening-copy > div + div { margin-top:18px; padding-top:16px; border-top:1px solid var(--tiff-line); }
+}
+/* Poster a little smaller: give the text column more of the row. */
+@media (min-width:761px) { .tiff-case-study #drawsome-story .tiff-story-row { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); } }
+/* Longer project names wrap instead of shrinking to fit one line. */
+.tiff-case-study h1.project-title { white-space:normal; text-wrap:balance; font-size:clamp(30px,3.2vw,44px); line-height:1.15; letter-spacing:-.02em; }
+/* Lo-fi flow inside the Visual direction box, full box width, below the text. */
+.tiff-case-study .drawsome-lofi { grid-column:1 / -1; margin:20px 0 0; }
+.tiff-case-study .drawsome-lofi a { display:block; }
+.tiff-case-study .drawsome-lofi img { display:block; width:100%; height:auto; border-radius:8px; }
+/* Drawsome wordmark in the title: letters sized to the heading's capitals, sitting on its baseline. */
+.tiff-case-study .drawsome-wordmark { display:inline-block; height:2.15em; width:auto; margin:-.71em -.06em -.62em -.33em; vertical-align:baseline; mix-blend-mode:multiply; }

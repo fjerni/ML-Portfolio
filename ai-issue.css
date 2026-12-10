@@ -252,3 +252,7 @@
  .ai-case-study .ai-opening-copy { grid-template-columns:minmax(0,1fr); gap:0; }
  .ai-case-study .ai-opening-copy > div + div { margin-top:18px; padding-top:16px; border-top:1px solid var(--ai-line); }
 }
+/* Facts row now holds four items. */
+.ai-case-study .ai-facts { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:1000px) and (min-width:761px) { .ai-case-study .ai-facts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:760px) { .ai-case-study .ai-facts { grid-template-columns:minmax(0,1fr); } }
