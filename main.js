@@ -485,20 +485,25 @@ if (aboutHeadshot) {
     const caption = dialog.querySelector('figcaption');
     let opener;
     let savedScrollY = 0;
+    // The home page has a sideways scroller with arrows; the full gallery page is a plain grid.
+    const hasScroller = Boolean(track && previous && next);
     const update = () => {
+      if (!hasScroller) return;
       previous.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
     };
     const move = direction => track.scrollBy({ left: direction * (track.clientWidth + (parseFloat(getComputedStyle(track).columnGap) || 0)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    previous.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    track.addEventListener('scroll', update, { passive: true });
-    track.addEventListener('keydown', event => {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault();
-        move(event.key === 'ArrowRight' ? 1 : -1);
-      }
-    });
+    if (hasScroller) {
+      previous.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+      track.addEventListener('scroll', update, { passive: true });
+      track.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          move(event.key === 'ArrowRight' ? 1 : -1);
+        }
+      });
+    }
     const tiles = [...section.querySelectorAll('.ml-gallery__tile')];
     let current = 0;
     const lightboxPrev = dialog.querySelector('[data-lightbox-prev]');
@@ -533,7 +538,7 @@ if (aboutHeadshot) {
       touchX = null;
     });
     tiles.forEach((tile, index) => {
-      tile.addEventListener('focus', () => tile.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+      if (hasScroller) tile.addEventListener('focus', () => tile.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
       tile.addEventListener('click', () => {
         opener = tile;
         savedScrollY = window.scrollY;
@@ -557,9 +562,63 @@ if (aboutHeadshot) {
       window.scrollTo({ top: savedScrollY, behavior: 'instant' });
       tiles[current]?.focus({ preventScroll: true });
     });
-    new ResizeObserver(update).observe(track);
+    if (hasScroller) new ResizeObserver(update).observe(track);
     update();
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+// ========================================
+// CONTACT FORM VALIDATION
+// Replaces the browser's floating "fill out this field" bubble, which can
+// stay stuck on screen while scrolling, with messages under each field.
+// ========================================
+
+(() => {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+
+  const fields = [...form.querySelectorAll('input[required], textarea[required]')];
+
+  const errorFor = (field) => {
+    let error = document.getElementById(`${field.id}-error`);
+    if (!error) {
+      error = document.createElement('p');
+      error.className = 'contact-error';
+      error.id = `${field.id}-error`;
+      error.hidden = true;
+      field.insertAdjacentElement('afterend', error);
+      field.setAttribute('aria-describedby', error.id);
+    }
+    return error;
+  };
+
+  const check = (field) => {
+    const error = errorFor(field);
+    let message = '';
+    if (field.validity.valueMissing) message = 'Please fill out this field.';
+    else if (field.validity.typeMismatch) message = 'Please enter a valid email address.';
+    else if (!field.validity.valid) message = field.validationMessage;
+
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !message;
+  };
+
+  fields.forEach((field) => {
+    field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid')) check(field);
+    });
+  });
+
+  form.addEventListener('submit', (event) => {
+    const invalid = fields.filter((field) => !check(field));
+    if (invalid.length) {
+      event.preventDefault();
+      invalid[0].focus();
+    }
+  });
 })();

@@ -69,3 +69,8 @@
   #contact .contact-artwork { grid-row: 2; margin: 0 0 24px; }
   #contact .contact-artwork img { max-height: 340px; }
 }
+
+/* Inline validation messages: sit under each field and scroll with the form. */
+#contact .contact-error { margin:-4px 0 0; font:500 14px/1.4 'Poppins',Arial,sans-serif; color:#8b3838; }
+#contact .contact-error[hidden] { display:none; }
+#contact :is(input,textarea)[aria-invalid="true"] { border-color:#8b3838; }

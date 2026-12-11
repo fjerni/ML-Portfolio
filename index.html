@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miranda Lachniet - Portfolio</title>
-  <link rel="icon" type="image/png" href="assets/travelers.png"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/><link rel="icon" type="image/png" href="assets/favicon.png"/><link rel="apple-touch-icon" href="assets/favicon.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -36,6 +36,8 @@
     <div class="h2-container">
       <h2 id="name-text">Miranda</h2>
     </div>
+
+    <img class="hero-logo" src="assets/logo.png" alt="" aria-hidden="true">
 
     <svg
       id="tree"
@@ -85,12 +87,12 @@
             interested in designing accessible, outcome-driven user experiences.
           </p>
           <!-- Replace this paragraph with your personal about-me text. -->
-          <p class="project-summary">An empathetic, accessible perspective is integral to any competent, inclusive UX.
+          <p class="project-summary">A humanistic, accessible perspective is integral to any competent, inclusive UX.
             I am highly interested in synthesizing aesthetic taste with usability in creating enjoyable digital experiences.</p>
         </div>
         <a class="project-toggle about-resume" href="assets/MirandaLachniet_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="View my resume PDF in a new tab">
           <span class="toggle-label">View my resume</span>
-          <span class="toggle-icon" aria-hidden="true">↗</span>
+          <span class="toggle-icon" aria-hidden="true"><svg class="ml-arrow ml-arrow--up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </div>
       <div class="about-artwork">
@@ -115,18 +117,20 @@
               </h4>
 
               <p class="project-summary">
-                A drawing bingo game to encourage practice
+                A drawing bingo game to encourage practice.
               </p>
 
               <a class="project-toggle" href="drawsome.html">
                 <span class="toggle-label">Explore project</span>
-                <span class="toggle-icon" aria-hidden="true">→</span>
+                <span class="toggle-icon" aria-hidden="true"><svg class="ml-arrow ml-arrow--right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </a>
             </div>
 
-            <div class="project-cover drawsome-cover">
-              <img src="assets/MirandaLachniet_Bingo_Recording.png" alt="Drawsome app home screen" loading="lazy">
-              <img src="assets/MirandaLachniet_Bingo_Sheet.png" alt="Drawsome bingo sheet" loading="lazy">
+            <div class="project-cover drawsome-card-cover">
+              <img
+                src="assets/Drawsomecover.png"
+                alt="Drawsome app screens on two phones"
+                loading="lazy">
             </div>
           </div>
         </article>
@@ -150,18 +154,15 @@
 
               <a class="project-toggle" href="tiff.html">
                 <span class="toggle-label">Explore project</span>
-                <span class="toggle-icon" aria-hidden="true">→</span>
+                <span class="toggle-icon" aria-hidden="true"><svg class="ml-arrow ml-arrow--right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </a>
             </div>
 
-            <div class="project-live-preview">
-              <iframe
-                src="https://finaltiffwebsite.netlify.app/"
-                title="Live preview of my TIFF website"
-                loading="lazy"
-                tabindex="-1"
-                aria-hidden="true">
-              </iframe>
+            <div class="project-cover tiff-card-cover">
+              <img
+                src="assets/Tiffcover.png"
+                alt="TIFF 50, Miranda's TIFF(ty) Marathon"
+                loading="lazy">
             </div>
           </div>
 
@@ -186,13 +187,13 @@
 
               <a class="project-toggle" href="ai-issue.html">
                 <span class="toggle-label">Explore project</span>
-                <span class="toggle-icon" aria-hidden="true">→</span>
+                <span class="toggle-icon" aria-hidden="true"><svg class="ml-arrow ml-arrow--right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </a>
             </div>
 
             <div class="project-cover project-3-cover">
               <img
-                src="assets/ai-issue-cover.jpg"
+                src="assets/AIIssueCover.png"
                 alt="Cover of The AI Issue project"
                 loading="lazy">
             </div>
@@ -221,7 +222,7 @@
 
               <a class="project-toggle" href="lansing-connect.html">
                 <span class="toggle-label">Explore project</span>
-                <span class="toggle-icon" aria-hidden="true">→</span>
+                <span class="toggle-icon" aria-hidden="true"><svg class="ml-arrow ml-arrow--right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </a>
             </div>
 
@@ -240,7 +241,7 @@
       <div class="work-teaser">
         <a class="project-toggle work-button" href="work.html">
           <span class="toggle-label">View All Projects</span>
-          <span class="toggle-icon" aria-hidden="true">→</span>
+          <span class="toggle-icon" aria-hidden="true"><svg class="ml-arrow ml-arrow--right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </div>
     </section>
@@ -339,47 +340,80 @@
          set src/alt on the image, data-full (full-size file) and data-caption.
          Start a new .ml-gallery__box after every 4 tiles. -->
     <section id="gallery" class="page-section ml-gallery" data-ml-gallery aria-labelledby="gallery-heading">
-      <h2 id="gallery-heading" class="section-heading">Personal Works Gallery</h2>
+      <h2 id="gallery-heading" class="section-heading gallery-heading"><a class="project-toggle work-button" href="gallery.html"><span class="toggle-label">Personal Works Gallery</span><span class="toggle-icon" aria-hidden="true"><svg class="ml-arrow ml-arrow--right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></h2>
 
       <div class="ml-gallery__row">
-        <button class="ml-gallery__arrow" type="button" data-gallery-prev aria-label="Previous artwork">‹</button>
+        <button class="ml-gallery__arrow" type="button" data-gallery-prev aria-label="Previous artwork"><svg class="ml-arrow ml-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
         <div class="ml-gallery__track" tabindex="0" role="region" aria-label="Artwork gallery, scrolls sideways">
           <div class="ml-gallery__box">
-            <button class="ml-gallery__tile" type="button" data-full="assets/alien_lady.png" data-caption="Alien Lady, character illustration">
+            <button class="ml-gallery__tile" type="button" data-full="assets/alien_lady.png" data-caption="Alien Girl, character design">
               <img src="assets/alien_lady.png" alt="Alien lady character illustration" loading="lazy">
             </button>
-            <button class="ml-gallery__tile" type="button" data-full="assets/shocked_orange_girl.png" data-caption="Shocked Orange Girl, character illustration">
-              <img src="assets/shocked_orange_girl.png" alt="Shocked girl with orange hair, character illustration" loading="lazy">
+            <button class="ml-gallery__tile" type="button" data-full="assets/atticus.jpg" data-caption="Atticus, painting">
+              <img src="assets/atticus.jpg" alt="Painterly portrait of a pale horned creature behind purple flowers" loading="lazy">
             </button>
-            <button class="ml-gallery__tile" type="button" data-full="assets/Nott.jpg" data-caption="Nott, character illustration">
+            <button class="ml-gallery__tile" type="button" data-full="assets/logowork3.png" data-caption="Logo sketches">
+              <img src="assets/logowork3.png" alt="Third page of hand-drawn logo sketches on a dark background" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/Nott.jpg" data-caption="Nott the Brave (This got into the official Critical Role fan art gallery that week!)">
               <img src="assets/Nott.jpg" alt="Nott, a goblin character casting a purple spell" loading="lazy">
-            </button>
-            <button class="ml-gallery__tile" type="button" data-full="assets/devil_girl.png" data-caption="Devil Girl, character illustration">
-              <img src="assets/devil_girl.png" alt="Devil girl character illustration" loading="lazy">
             </button>
           </div>
 
           <div class="ml-gallery__box">
-            <button class="ml-gallery__tile" type="button" data-full="assets/travelers.png" data-caption="Travelers, illustration">
-              <img src="assets/travelers.png" alt="Group of traveling characters illustration" loading="lazy">
+            <button class="ml-gallery__tile" type="button" data-full="assets/sketchy_girl.png" data-caption="Sketchy Girl, character illustration">
+              <img src="assets/sketchy_girl.png" alt="Girl in a blue shirt and striped shorts, sketchy character illustration" loading="lazy">
             </button>
-            <button class="ml-gallery__tile" type="button" data-full="assets/ai-issue-cover.jpg" data-caption="The “AI Issue” zine, cover">
-              <img src="assets/ai-issue-cover.jpg" alt="Cover of The AI Issue zine" loading="lazy">
+            <button class="ml-gallery__tile" type="button" data-full="assets/sophisticated.png" data-caption="Sophisticated, portrait">
+              <img src="assets/sophisticated.png" alt="Portrait of a red-haired woman with hoop earrings" loading="lazy">
             </button>
-            <button class="ml-gallery__tile" type="button" data-full="assets/AI-Issue-2+3.jpg" data-caption="The “AI Issue” zine, interior spread">
-              <img src="assets/AI-Issue-2+3.jpg" alt="Interior spread of The AI Issue zine" loading="lazy">
+            <button class="ml-gallery__tile" type="button" data-full="assets/chibi.png" data-caption="Chibi, character illustration">
+              <img src="assets/chibi.png" alt="Chibi-style girl in a pink top and wide jeans" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/whitefem.png" data-caption="White Feminism, comic">
+              <img src="assets/whitefem.png" alt="White Feminism, a pink comic page by Miranda Lachniet" loading="lazy">
+            </button>
+          </div>
+
+          <div class="ml-gallery__box">
+            <button class="ml-gallery__tile" type="button" data-full="assets/goblindnd.png" data-caption="Goblin, D&amp;D character design">
+              <img src="assets/goblindnd.png" alt="Green goblin character in a dark cloak, D&amp;D character design" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/fashiondva.png" data-caption="Fashion sketch, character illustration">
+              <img src="assets/fashiondva.png" alt="Line drawing of a woman in a fitted outfit holding a bag" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/logowork.png" data-caption="Logo sketches">
+              <img src="assets/logowork.png" alt="Page of hand-drawn logo sketches" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/logowork2.png" data-caption="Logo sketches">
+              <img src="assets/logowork2.png" alt="Second page of hand-drawn logo sketches" loading="lazy">
+            </button>
+          </div>
+
+          <div class="ml-gallery__box">
+            <button class="ml-gallery__tile" type="button" data-full="assets/piroshki.png" data-caption="Piroshki, character sketches">
+              <img src="assets/piroshki.png" alt="Line sketches of a character with cat ears and a bow, labeled Пирочки" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/barbarian.png" data-caption="Barbarian, character design">
+              <img src="assets/barbarian.png" alt="Barbarian character with a battle axe and fur cloak" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/orc.png" data-caption="Orc, sketch">
+              <img src="assets/orc.png" alt="Pencil sketch of a scruffy orc character" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/Bird.png" data-caption="Bird, sketch">
+              <img src="assets/Bird.png" alt="Light line sketch of a bird and stars on a dark background" loading="lazy">
             </button>
           </div>
         </div>
 
-        <button class="ml-gallery__arrow" type="button" data-gallery-next aria-label="Next artwork">›</button>
+        <button class="ml-gallery__arrow" type="button" data-gallery-next aria-label="Next artwork"><svg class="ml-arrow ml-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
 
       <dialog class="ml-lightbox" aria-label="Artwork viewer">
         <button class="ml-lightbox__close" type="button" aria-label="Close artwork viewer">×</button>
-        <button class="ml-lightbox__nav ml-lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous artwork">‹</button>
-        <button class="ml-lightbox__nav ml-lightbox__nav--next" type="button" data-lightbox-next aria-label="Next artwork">›</button>
+        <button class="ml-lightbox__nav ml-lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous artwork"><svg class="ml-arrow ml-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ml-lightbox__nav ml-lightbox__nav--next" type="button" data-lightbox-next aria-label="Next artwork"><svg class="ml-arrow ml-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <figure>
           <img class="ml-lightbox__image" src="" alt="">
           <figcaption class="ml-lightbox__caption"></figcaption>
@@ -394,7 +428,7 @@
       </div>
       <div class="section-content">
         <p class="contact-intro">I'm open to work! Please feel free to reach out with comments or questions!</p>
-        <form class="contact-form" name="portfolio-contact" method="POST" action="contact-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="contact-form" name="portfolio-contact" method="POST" action="contact-thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
           <input type="hidden" name="form-name" value="portfolio-contact">
           <p class="contact-honeypot" hidden><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="contact-form-row">
@@ -402,7 +436,7 @@
             <div class="contact-field"><label for="contact-subject">Subject</label><input id="contact-subject" type="text" name="subject" maxlength="200" required></div>
           </div>
           <div class="contact-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="7" maxlength="10000" required></textarea></div>
-          <button class="contact-submit" type="submit">Send message ↗</button>
+          <button class="contact-submit" type="submit">Send message <svg class="ml-arrow ml-arrow--up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </form>
       </div>
     </section>

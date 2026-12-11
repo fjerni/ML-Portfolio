@@ -1853,3 +1853,68 @@ html.ml-gallery-modal-open body {
   .project-gallery .project-frame { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
   .project-gallery .project-frame:hover { transform: none; }
 }
+
+/* Logo in the open middle of the hero, centered between the name and the branches. */
+.hero-logo {
+  position: absolute;
+  /* Midpoint between the end of "Miranda" (about 4.88 x the heading size past the 55px margin)
+     and where the branches begin (about 170px in from the right edge). */
+  left: calc((55px + 4.88 * clamp(60px, 10vw, 130px) + 100vw - 170px) / 2);
+  /* Centered in the hero above the marquee band. */
+  top: calc(50% - 28px);
+  transform: translate(-50%, -50%);
+  width: clamp(110px, 14vw, 200px);
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+@media (max-width: 850px) {
+  .hero-logo { display: none; }
+}
+
+/* Gallery heading on the home page is a button to the full gallery page. */
+.ml-gallery .gallery-heading { display:flex; justify-content:center; }
+.ml-gallery .gallery-heading .work-button { width:auto; min-width:240px; white-space:nowrap; padding:14px 36px; font-size:14px; letter-spacing:.14em; text-transform:uppercase; }
+
+/* Full gallery page: every piece in a grid. */
+.gallery-page .ml-gallery--grid { border-top:0; padding:0 55px 48px; }
+.gallery-page .ml-gallery--grid .my-work { margin:0 0 28px; }
+.ml-gallery__grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:18px; }
+@media (max-width:1000px) { .ml-gallery__grid { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+@media (max-width:768px) {
+  .gallery-page .ml-gallery--grid { padding:0 20px 40px; }
+  .ml-gallery__grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+}
+/* Logo: smaller, sitting higher in the gap between the name and the branches. */
+.hero-logo { width:clamp(80px, 9.5vw, 140px); top:calc(50% - 70px); }
+/* Logo: centered on the page, just under the nav, small enough to clear "Hi, I'm". */
+.hero-logo { left:50%; top:14px; transform:translateX(-50%); width:clamp(72px, 8vw, 116px); }
+/* Logo 20% larger. */
+.hero-logo { width:clamp(86px, 9.6vw, 139px); }
+/* Logo another 20% larger. */
+.hero-logo { width:clamp(103px, 11.5vw, 167px); }
+
+
+/* SVG arrows (replace text glyphs so they render on every device). Sized to match the old glyphs. */
+.ml-arrow { display:inline-block; width:1em; height:1em; vertical-align:-0.14em; flex:none; overflow:visible; }
+.toggle-icon .ml-arrow { width:22px; height:22px; vertical-align:middle; }
+.ml-gallery__arrow, .ml-lightbox__nav { padding:0; }
+.ml-gallery__arrow .ml-chevron, .ml-lightbox__nav .ml-chevron { width:20px; height:20px; }
+.tiff-site-link .ml-arrow { margin-left:0.25em; }
+/* Logo a little smaller and slightly higher. */
+.hero-logo { top:4px; width:clamp(93px, 10.4vw, 150px); }
+/* Drawsome card cover: show the whole image (no cropped phones), a little smaller, on matching paper color. */
+.project-gallery .drawsome-card-cover { background:#ebe8e2; border-radius:10px; }
+.project-gallery .drawsome-card-cover img { object-fit:contain; transform:scale(.94); }
+.project-gallery .drawsome-card-cover img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.project-gallery .drawsome-card-cover { background:#f0eeea; }
+/* TIFF card cover: portrait screenshot, show the top of the site within the wide frame. */
+.project-gallery .tiff-card-cover { background:#000; border-radius:10px; overflow:hidden; }
+.project-gallery .tiff-card-cover img { object-fit:cover; object-position:center top; }
+/* TIFF cover is a wide banner: show all of it, centered on black. */
+.project-gallery .tiff-card-cover img { object-fit:contain; object-position:center; }

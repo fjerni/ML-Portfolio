@@ -256,3 +256,42 @@
 .ai-case-study .ai-facts { grid-template-columns:repeat(4,minmax(0,1fr)); }
 @media (max-width:1000px) and (min-width:761px) { .ai-case-study .ai-facts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:760px) { .ai-case-study .ai-facts { grid-template-columns:minmax(0,1fr); } }
+
+/* Story layout: zine photo in a right column beside Research & writing and Visual direction; no empty space. */
+.ai-case-study .ai-story-grid > .ai-research { background:#f3ede9; }
+.ai-case-study .ai-story-grid > .ai-design { background:#efe7e2; }
+.ai-case-study .ai-story-grid > .ai-story-visual::before, .ai-case-study .ai-story-grid > .ai-story-visual::after { display:none; }
+@media (min-width:761px) {
+  .ai-case-study .ai-story-grid { grid-template-columns:minmax(0,1fr) minmax(0,440px); align-items:stretch; }
+  .ai-case-study .ai-story-grid > * { grid-column:1; }
+  .ai-case-study .ai-story-grid > .ai-opening, .ai-case-study .ai-story-grid > .ai-learning { grid-column:1 / -1; }
+  .ai-case-study .ai-story-grid > .ai-story-visual { grid-column:2; grid-row:2 / span 2; justify-content:flex-start; }
+  /* The text sets the height; the photo fills whatever space it has. */
+  .ai-case-study .ai-story-grid > .ai-story-visual img { flex:1 1 0; min-height:0; height:0; max-height:none; width:100%; object-fit:cover; }
+  .ai-case-study .ai-story-grid > :is(.ai-research,.ai-design) .zine-story-copy { max-width:none; }
+  /* Outcomes: two paragraphs side by side, like the Challenge box, so lines stay a readable length. */
+  .ai-case-study .ai-story-grid > .ai-learning .zine-story-copy { max-width:none; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,4vw,56px); }
+  .ai-case-study .ai-story-grid > .ai-learning .zine-story-copy p { margin:0; }
+}
+@media (min-width:761px) {
+  .ai-case-study .ai-story-grid > .ai-learning .zine-story-copy { display:block; columns:2; column-gap:clamp(28px,4vw,56px); }
+  .ai-case-study .ai-story-grid > .ai-learning .zine-story-copy p { margin:0 0 14px; }
+  .ai-case-study .ai-story-grid > .ai-learning .zine-story-copy p:last-child { margin-bottom:0; }
+}
+@media (min-width:761px) { .ai-case-study .ai-story-grid { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); } }
+/* Outcomes back to normal paragraphs, in the left column beside the photo so its lines stay a readable length. */
+@media (min-width:761px) {
+  .ai-case-study .ai-story-grid > .ai-learning { grid-column:1; }
+  .ai-case-study .ai-story-grid > .ai-story-visual { grid-row:2 / span 3; }
+  .ai-case-study .ai-story-grid > .ai-learning .zine-story-copy { columns:auto; max-width:none; }
+  /* Show the whole photo; dark fill matches its background where the column is taller. */
+  .ai-case-study .ai-story-grid > .ai-story-visual img { object-fit:contain; background:#141414; border-radius:12px; }
+}
+/* Research full width with its two paragraphs side by side (like Challenge); photo beside Visual direction and Outcomes. */
+@media (min-width:761px) {
+  .ai-case-study .ai-story-grid > .ai-research { grid-column:1 / -1; }
+  .ai-case-study .ai-story-grid > .ai-research .zine-story-copy { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,4vw,56px); }
+  .ai-case-study .ai-story-grid > .ai-research .zine-story-copy p { margin:0; }
+  .ai-case-study .ai-story-grid > .ai-story-visual { grid-row:3 / span 2; }
+  .ai-case-study .ai-story-grid > .ai-story-visual img { object-fit:cover; background:none; }
+}

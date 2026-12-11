@@ -155,3 +155,90 @@
 .tiff-case-study .drawsome-lofi img { display:block; width:100%; height:auto; border-radius:8px; }
 /* Drawsome wordmark in the title: letters sized to the heading's capitals, sitting on its baseline. */
 .tiff-case-study .drawsome-wordmark { display:inline-block; height:2.15em; width:auto; margin:-.71em -.06em -.62em -.33em; vertical-align:baseline; mix-blend-mode:multiply; }
+/* "Play video demo" label under the Drawsome intro: same 28px gap and letter height as the title. */
+.tiff-case-study .project-preview-text .tiff-intro:has(+ .drawsome-playlabel) { margin-bottom:28px; }
+.tiff-case-study .drawsome-playlabel { display:block; height:32px; width:auto; max-width:100%; object-fit:contain; object-position:left; mix-blend-mode:multiply; }
+/* Play video label: lower and larger. */
+.tiff-case-study .project-preview-text .tiff-intro:has(+ .drawsome-playlabel) { margin-bottom:48px; }
+.tiff-case-study .drawsome-playlabel { height:40px; }
+/* TIFF header: portrait screenshot in place of the live preview. */
+.tiff-case-study .tiff-preview-group:has(.tiff-shot) { display:flex; flex-direction:column; align-items:center; }
+.tiff-case-study .tiff-shot { display:block; line-height:0; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(17,15,15,.12); transition:transform .2s ease, box-shadow .2s ease; }
+.tiff-case-study .tiff-shot:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(17,15,15,.16); }
+.tiff-case-study .tiff-shot img { display:block; width:auto; max-width:100%; height:auto; max-height:520px; }
+@media (prefers-reduced-motion:reduce) { .tiff-case-study .tiff-shot { transition:none; } }
+/* TIFF header screenshot: larger, centered in its column, top aligned with the title. */
+.tiff-case-study .tiff-preview-group:has(.tiff-shot) { justify-content:flex-start; padding:4px 0 8px; }
+.tiff-case-study .tiff-shot img { max-height:620px; }
+/* TIFF header: wide cover banner fills the column. */
+.tiff-case-study .tiff-preview-group:has(.tiff-shot) { align-self:center; padding:0; }
+.tiff-case-study .tiff-shot { width:100%; }
+.tiff-case-study .tiff-shot img { width:100%; height:auto; max-height:none; }
+/* TIFF site screenshot beside Research & writing, in a panel like the Drawsome poster. */
+.tiff-case-study .tiff-ss { display:flex; align-items:center; justify-content:center; min-width:0; margin:0; padding:16px; background:#ede5df; border:1px solid var(--tiff-line); border-radius:12px; box-sizing:border-box; }
+.tiff-case-study .tiff-ss a { display:block; line-height:0; }
+.tiff-case-study .tiff-ss img { display:block; width:auto; max-width:100%; height:auto; max-height:460px; border-radius:6px; }
+@media (max-width:760px) { .tiff-case-study .tiff-ss { padding:12px; } }
+/* TIFF screenshot: large enough to read, no panel or border. */
+.tiff-case-study #tiff-story .tiff-story-row { grid-template-columns:minmax(0,1fr) minmax(0,680px); align-items:start; }
+.tiff-case-study .tiff-ss { display:block; padding:0; background:none; border:0; border-radius:0; }
+.tiff-case-study .tiff-ss a { display:block; }
+.tiff-case-study .tiff-ss img { width:100%; max-width:100%; height:auto; max-height:none; border-radius:10px; }
+@media (max-width:760px) { .tiff-case-study #tiff-story .tiff-story-row { grid-template-columns:minmax(0,1fr); } .tiff-case-study .tiff-ss { padding:0; } }
+/* TIFF screenshot: smaller so it stays sharp (source is 748px wide) and sits with the page. */
+.tiff-case-study #tiff-story .tiff-story-row { grid-template-columns:minmax(0,1fr) minmax(0,420px); }
+@media (max-width:760px) { .tiff-case-study #tiff-story .tiff-story-row { grid-template-columns:minmax(0,1fr); } .tiff-case-study .tiff-ss img { max-width:420px; margin:0 auto; } }
+/* TIFF story: screenshot in a right column beside Research, Visual direction and Outcomes, so there's no gap. */
+@media (min-width:761px) {
+  .tiff-case-study #tiff-story { grid-template-columns:minmax(0,1fr) minmax(0,420px); align-items:stretch; }
+  .tiff-case-study #tiff-story > * { grid-column:1; }
+  .tiff-case-study #tiff-story > :first-child { grid-column:1 / -1; }
+  .tiff-case-study #tiff-story > .tiff-ss { grid-column:2; grid-row:2 / span 3; align-self:start; }
+}
+.tiff-case-study #tiff-story > .tiff-ss::before, .tiff-case-study #tiff-story > .tiff-ss::after { display:none; }
+/* Keep the screenshot's bottom level with Outcomes at every width: fill any extra height with the site's black. */
+@media (min-width:761px) {
+  .tiff-case-study #tiff-story > .tiff-ss { align-self:stretch; display:flex; background:#000; border-radius:10px; overflow:hidden; }
+  .tiff-case-study #tiff-story > .tiff-ss a { display:block; width:100%; }
+  .tiff-case-study #tiff-story > .tiff-ss img { border-radius:0; }
+}
+@media (min-width:761px) { .tiff-case-study #tiff-story > .tiff-ss { align-items:flex-start; } }
+/* Wireframes: reach closer to the card edges so they read larger. */
+.tiff-case-study .drawsome-lofi { margin:20px calc(10px - var(--tiff-pad)) calc(10px - var(--tiff-pad)); }
+/* TIFF header: cover top-aligned with the title, live-site button centered beneath it. */
+.tiff-case-study .tiff-preview-group:has(.tiff-shot) { align-self:start; padding:0; gap:24px; }
+.tiff-case-study .tiff-preview-group:has(.tiff-shot) .tiff-site-link { margin:0; }
+/* Button sits at the bottom of the header, level with the end of the intro text. */
+.tiff-case-study .tiff-preview-group:has(.tiff-shot) { align-self:stretch; }
+.tiff-case-study .tiff-preview-group:has(.tiff-shot) .tiff-site-link { margin-top:auto; }
+/* Drawsome story: bingo sheet in a right column beside Research, Visual direction and Outcomes (same as TIFF). */
+@media (min-width:761px) {
+  .tiff-case-study #drawsome-story { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:stretch; }
+  .tiff-case-study #drawsome-story > * { grid-column:1; }
+  .tiff-case-study #drawsome-story > :first-child { grid-column:1 / -1; }
+  .tiff-case-study #drawsome-story > .drawsome-poster { grid-column:2; grid-row:2 / span 3; align-self:stretch; }
+}
+.tiff-case-study #drawsome-story > .drawsome-poster::before, .tiff-case-study #drawsome-story > .drawsome-poster::after { display:none; }
+.tiff-case-study #drawsome-story > .tiff-card { align-content:start; }
+/* Drawsome: the text boxes set the height; the sheet scales to fit beside them, so no empty space in the boxes. */
+@media (min-width:761px) {
+  .tiff-case-study #drawsome-story > .drawsome-poster { position:relative; padding:0; min-height:0; }
+  .tiff-case-study #drawsome-story > .drawsome-poster a { position:absolute; inset:16px; display:flex; align-items:center; justify-content:center; width:auto; }
+  .tiff-case-study #drawsome-story > .drawsome-poster img { width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; }
+}
+@media (min-width:761px) { .tiff-case-study #drawsome-story { grid-template-columns:minmax(0,1fr) minmax(0,400px); } }
+/* Drawsome sheet: back to a readable size, no panel padding; it sets the height and the text boxes share it. */
+@media (min-width:761px) {
+  .tiff-case-study #drawsome-story { grid-template-columns:minmax(0,1fr) minmax(0,480px); }
+  .tiff-case-study #drawsome-story > .drawsome-poster { position:relative; display:block; padding:0; background:none; border:0; border-radius:0; align-self:start; }
+  .tiff-case-study #drawsome-story > .drawsome-poster a { position:static; display:block; width:100%; }
+  .tiff-case-study #drawsome-story > .drawsome-poster img { display:block; width:100%; height:auto; max-height:none; object-fit:fill; border-radius:8px; }
+}
+@media (min-width:761px) {
+  .tiff-case-study #drawsome-story > .tiff-card:not(:first-child) { --tiff-pad:calc(clamp(20px,2.5vw,32px) + clamp(0px, (100vw - 1000px) * .06, 24px)); align-content:start; }
+}
+@media (min-width:761px) { .tiff-case-study #drawsome-story > .tiff-card:not(:first-child) { padding-inline:clamp(20px,2.5vw,32px); } }
+/* Lansing Connect screens inside Research & writing, close to the card edges (like the Drawsome wireframes). */
+.tiff-case-study .lc-work { margin:20px calc(10px - var(--tiff-pad)) calc(10px - var(--tiff-pad)); }
+.tiff-case-study .lc-work a { display:block; }
+.tiff-case-study .lc-work img { display:block; width:100%; height:auto; border-radius:8px; }

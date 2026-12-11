@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Works Gallery — Miranda Lachniet</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/><link rel="icon" type="image/png" href="assets/favicon.png"/><link rel="apple-touch-icon" href="assets/favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="work-page gallery-page">
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <nav class="horizontal-menu" aria-label="Main navigation">
+    <a class="logo" href="index.html">Miranda Lachniet</a>
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="work-page-main" id="main-content">
+    <a class="project-external-link back-to-home" href="index.html#gallery"><svg class="ml-arrow ml-arrow--left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to home</a>
+
+    <section class="page-section ml-gallery ml-gallery--grid" data-ml-gallery aria-labelledby="gallery-heading">
+      <h1 id="gallery-heading" class="my-work">Personal Works Gallery</h1>
+      <div class="ml-gallery__grid">
+            <button class="ml-gallery__tile" type="button" data-full="assets/alien_lady.png" data-caption="Alien Girl, character design">
+              <img src="assets/alien_lady.png" alt="Alien lady character illustration" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/atticus.jpg" data-caption="Atticus, painting">
+              <img src="assets/atticus.jpg" alt="Painterly portrait of a pale horned creature behind purple flowers" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/logowork3.png" data-caption="Logo sketches">
+              <img src="assets/logowork3.png" alt="Third page of hand-drawn logo sketches on a dark background" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/Nott.jpg" data-caption="Nott the Brave (This got into the official Critical Role fan art gallery that week!)">
+              <img src="assets/Nott.jpg" alt="Nott, a goblin character casting a purple spell" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/sketchy_girl.png" data-caption="Sketchy Girl, character illustration">
+              <img src="assets/sketchy_girl.png" alt="Girl in a blue shirt and striped shorts, sketchy character illustration" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/sophisticated.png" data-caption="Sophisticated, portrait">
+              <img src="assets/sophisticated.png" alt="Portrait of a red-haired woman with hoop earrings" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/chibi.png" data-caption="Chibi, character illustration">
+              <img src="assets/chibi.png" alt="Chibi-style girl in a pink top and wide jeans" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/whitefem.png" data-caption="White Feminism, comic">
+              <img src="assets/whitefem.png" alt="White Feminism, a pink comic page by Miranda Lachniet" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/goblindnd.png" data-caption="Goblin, D&amp;D character design">
+              <img src="assets/goblindnd.png" alt="Green goblin character in a dark cloak, D&amp;D character design" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/fashiondva.png" data-caption="Fashion sketch, character illustration">
+              <img src="assets/fashiondva.png" alt="Line drawing of a woman in a fitted outfit holding a bag" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/logowork.png" data-caption="Logo sketches">
+              <img src="assets/logowork.png" alt="Page of hand-drawn logo sketches" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/logowork2.png" data-caption="Logo sketches">
+              <img src="assets/logowork2.png" alt="Second page of hand-drawn logo sketches" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/piroshki.png" data-caption="Piroshki, character sketches">
+              <img src="assets/piroshki.png" alt="Line sketches of a character with cat ears and a bow, labeled Пирочки" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/barbarian.png" data-caption="Barbarian, character design">
+              <img src="assets/barbarian.png" alt="Barbarian character with a battle axe and fur cloak" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/orc.png" data-caption="Orc, sketch">
+              <img src="assets/orc.png" alt="Pencil sketch of a scruffy orc character" loading="lazy">
+            </button>
+            <button class="ml-gallery__tile" type="button" data-full="assets/Bird.png" data-caption="Bird, sketch">
+              <img src="assets/Bird.png" alt="Light line sketch of a bird and stars on a dark background" loading="lazy">
+            </button>
+      </div>
+
+      <dialog class="ml-lightbox" aria-label="Artwork viewer">
+        <button class="ml-lightbox__close" type="button" aria-label="Close artwork viewer">×</button>
+        <button class="ml-lightbox__nav ml-lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous artwork"><svg class="ml-arrow ml-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ml-lightbox__nav ml-lightbox__nav--next" type="button" data-lightbox-next aria-label="Next artwork"><svg class="ml-arrow ml-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <figure>
+          <img class="ml-lightbox__image" src="" alt="">
+          <figcaption class="ml-lightbox__caption"></figcaption>
+        </figure>
+      </dialog>
+    </section>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
